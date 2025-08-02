@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ဉာဏ်စမ်း App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-analytics.js"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://unityads.unity3d.com/unityads.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div id="start-screen">
+            <h1>ဉာဏ်စမ်းဂိမ်း</h1>
+            <p>အမေးအဖြေ ၁၀ ခုကို ၁ မိနစ်အတွင်းဖြေဆိုပါ။</p>
+            <p>အမှတ် ၆ မှတ်ရရင် နောက်တစ်ဆင့်တက်ပါမယ်။</p>
+            <button id="start-btn">ဂိမ်းစတင်ရန်</button>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="header">
+                <p>အဆင့်: <span id="level-display">1</span></p>
+                <p>အချိန်: <span id="timer-display">60</span>s</p>
+                <p>အမှတ်: <span id="score-display">0</span></p>
+            </div>
+            <div id="question-container">
+                <h2 id="question">မေးခွန်း</h2>
+                <div id="answer-buttons" class="btn-container"></div>
+            </div>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2 id="result-text"></h2>
+            <p id="result-details"></p>
+            <p id="current-coins"></p>
+            <button id="next-level-btn" class="hidden">နောက်တစ်ဆင့်ဆက်ရန်</button>
+            <button id="restart-btn" class="hidden">ပြန်စတင်ရန်</button>
+            <button id="withdraw-btn">ငွေထုတ်ရန်</button>
+        </div>
+        <div id="ad-screen" class="hidden">
+            <h2>ကြော်ငြာကိုကြည့်ရှုပေးပါ။</h2>
+            <p>ကြော်ငြာပြီးသွားရင် ဂိမ်းကိုဆက်ကစားနိုင်ပါပြီ။</p>
+        </div>
+        <div id="withdraw-screen" class="hidden">
+            <h2>ငွေထုတ်ယူရန်</h2>
+            <p>သင့်အကောင့်တွင်လက်ရှိရှိသော Coin: <span id="withdraw-coins"></span></p>
+            <p id="withdraw-info"></p>
+            <form id="withdraw-form">
+                <input type="text" id="phone-number" placeholder="ဖုန်းနံပါတ် (သို့မဟုတ်) ဘဏ်အကောင့်" required>
+                <button type="submit">ငွေထုတ်ရန် တောင်းဆိုမည်</button>
+            </form>
+            <button id="back-to-menu-btn">နောက်သို့</button>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
